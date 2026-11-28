@@ -14,7 +14,7 @@ export function Nav() {
 
   useEffect(() => {
     const onScroll = () => {
-      const mark = window.scrollY + window.innerHeight * 0.38;
+      const mark = window.scrollY + window.innerHeight * 0.42;
       let current: (typeof links)[number]["href"] = links[0].href;
       for (const link of links) {
         const el = document.getElementById(link.href.slice(1));

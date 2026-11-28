@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, Instrument_Serif, Newsreader } from "next/font/google";
+import { Be_Vietnam_Pro, Outfit } from "next/font/google";
+import { Atmosphere } from "@/components/Atmosphere";
 import { site } from "@/config";
 import "./globals.css";
 
@@ -10,18 +11,9 @@ const sans = Be_Vietnam_Pro({
   display: "swap",
 });
 
-const display = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const name = Instrument_Serif({
+const name = Outfit({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500"],
   variable: "--font-name",
   display: "swap",
 });
@@ -33,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0c0907",
+  themeColor: "#070504",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -41,17 +33,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="vi" className={`${sans.variable} ${display.variable} ${name.variable}`}>
-      <body
-        style={{
-          fontFamily: "var(--font-sans), system-ui, sans-serif",
-        }}
-      >
+    <html lang="vi" className={`${sans.variable} ${name.variable}`}>
+      <body>
         <a className="skip" href="#truyen">
           Tới nội dung
         </a>
-        <div className="grain" aria-hidden="true" />
-        <div className="paper" aria-hidden="true" />
+        <Atmosphere />
         {children}
       </body>
     </html>

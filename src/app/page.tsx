@@ -1,37 +1,22 @@
 import { Invitation } from "@/components/Invitation";
+import { CoupleNames } from "@/components/CoupleNames";
 import { Gallery } from "@/components/Gallery";
 import { Guestbook } from "@/components/Guestbook";
 import { LightboxProvider } from "@/components/Lightbox";
 import { Nav } from "@/components/Nav";
 import { OpeningHero } from "@/components/OpeningHero";
+import { Progress } from "@/components/Progress";
 import { Story } from "@/components/Story";
-import { site } from "@/config";
 
 export default function Home() {
   return (
     <LightboxProvider>
-      <main className="site">
+      <Progress />
+      <main className="site" data-edition="reel-2026">
         <OpeningHero />
-        <p
-          className="lede muted"
-          style={{
-            textAlign: "center",
-            padding: "56px 22px 8px",
-            maxWidth: "18em",
-            margin: "0 auto",
-          }}
-        >
-          Từ đèn lồng nón lá đến hoa anh đào.
-        </p>
-        <p
-          className="muted"
-          style={{
-            textAlign: "center",
-            padding: "0 22px 12px",
-            margin: 0,
-          }}
-        >
-          Một chút Nhật, một chút Việt, rất nhiều mình.
+        <p className="intertitle">
+          Từ đèn lồng nón lá
+          <span> đến hoa anh đào.</span>
         </p>
         <Story />
         <Gallery />
@@ -39,7 +24,7 @@ export default function Home() {
         <Invitation />
         <footer className="footer">
           <p className="footer-names">
-            {site.groom} {site.ampersand} {site.bride}
+            <CoupleNames />
           </p>
           <p>Cảm ơn bạn đã đọc tới đây.</p>
         </footer>

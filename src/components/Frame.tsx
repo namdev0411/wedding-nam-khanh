@@ -10,7 +10,6 @@ export function Frame({
   photo,
   sizes,
   priority,
-  showCaption = true,
 }: {
   photo: Photo;
   sizes: string;
@@ -24,22 +23,18 @@ export function Frame({
 
   return (
     <figure className={`shot reveal ${land ? "land" : "port"}`} ref={ref}>
-      <div className="frame">
-        <button
-          type="button"
-          className="pic-btn"
-          onClick={() => open(photo.id)}
-          aria-label={`Mở ảnh: ${photo.alt}`}
-        >
-          <Picture photo={photo} sizes={sizes} priority={priority} />
-        </button>
-      </div>
-      {showCaption ? (
-        <figcaption className="caption">
+      <button
+        type="button"
+        className="pic-btn frame"
+        onClick={() => open(photo.id)}
+        aria-label={`Mở ảnh: ${photo.alt}`}
+      >
+        <Picture photo={photo} sizes={sizes} priority={priority} />
+        <span className="caption">
           <em>{photo.caption}</em>
           <span>{photo.place}</span>
-        </figcaption>
-      ) : null}
+        </span>
+      </button>
     </figure>
   );
 }
