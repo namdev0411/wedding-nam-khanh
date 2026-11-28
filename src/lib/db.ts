@@ -1,10 +1,18 @@
-import { readdir, readFile } from "node:fs/promises";
-import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 let pool: pg.Pool | undefined;
-let local: Promise<PGlite> | undefined;
+
+type MemoryNote = {
+  id: number;
+  name: string;
+  message: string;
+  rsvp: string;
+  created_at: string;
+};
+
+let memoryNotes: MemoryNote[] = [];
+let memoryId = 1;
 
 export async function sql<T = Record<string, unknown>>(
   text: string,
@@ -14,20 +22,22 @@ export async function sql<T = Record<string, unknown>>(
     pool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
     return (await pool.query(text, params)).rows as T[];
   }
-  local ??= startLocal().catch((error: unknown) => {
-    local = undefined;
-    throw error;
-  });
-  return (await (await local).query<T>(text, params)).rows;
+  return memorySql<T>(text, params);
 }
 
-async function startLocal(): Promise<PGlite> {
-  const db = new PGlite();
-  const files = (await readdir("migrations").catch(() => []))
-    .filter((f) => f.endsWith(".sql"))
-    .sort();
-  for (const file of files) {
-    await db.exec(await readFile(`migrations/${file}`, "utf8"));
+function memorySql<T>(text: string, params: unknown[]): T[] {
+  const q = text.trim().toLowerCase();
+  if (q.startsWith("insert")) {
+    const note: MemoryNote = {
+      id: memoryId++,
+      name: String(params[0] ?? ""),
+      message: String(params[1] ?? ""),
+      rsvp: String(params[2] ?? "wish"),
+      created_at: new Date().toISOString(),
+    };
+    memoryNotes.unshift(note);
+    memoryNotes = memoryNotes.slice(0, 50);
+    return [{ id: note.id }] as T[];
   }
-  return db;
+  return memoryNotes.slice(0, 50) as T[];
 }
