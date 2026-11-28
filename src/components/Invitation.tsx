@@ -1,22 +1,22 @@
 import { CoupleNames } from "./CoupleNames";
+import { HyMark } from "./HyMark";
 import { site } from "@/config";
-import { photoById } from "@/lib/photos";
-import { Picture } from "./Picture";
-
-const rings = photoById["21-rings"];
 
 export function Invitation() {
   return (
     <section className="invite" id="thiep">
-      <div className="invite-media" aria-hidden="true">
-        <Picture photo={rings} sizes="100vw" fit="cover" />
-        <span className="invite-veil" />
-      </div>
+      <div className="invite-pattern" aria-hidden="true" />
       <div className="invite-copy">
-        <p className="kicker">Credits</p>
+        <HyMark className="hy-invite" />
+        <p className="kicker gold">{site.honorific}</p>
         <h2 className="hero-names invite-names">
           <CoupleNames />
         </h2>
+        <p className="invite-full">
+          {site.groomFull}
+          <span className="amp"> {site.ampersand} </span>
+          {site.brideFull}
+        </p>
         <dl className="credits">
           <div>
             <dt>Chú rể</dt>
@@ -27,15 +27,15 @@ export function Invitation() {
             <dd>{site.brideFull}</dd>
           </div>
           <div>
-            <dt>Ngày</dt>
+            <dt>{site.dateLabel}</dt>
             <dd>{site.dateLine}</dd>
           </div>
           <div>
-            <dt>Nơi</dt>
+            <dt>{site.venueLabel}</dt>
             <dd>{site.venueLine}</dd>
           </div>
         </dl>
-        <p className="muted invite-note">{site.invitationNote}</p>
+        <p className="invite-note">{site.invitationNote}</p>
       </div>
     </section>
   );

@@ -14,7 +14,7 @@ export const chapters: Chapter[] = [
     id: "nang",
     kicker: "01",
     title: "Nàng",
-    lead: "Công viên, bảo tàng, xích đu sắt. Những lần ngoảnh lại.",
+    lead: "Công viên, hành lang, xích đu sắt. Những lần ngoảnh lại.",
     photos: [
       photoById["02-park-blue-shirt"],
       photoById["05-gallery-yankees-cap"],
@@ -26,7 +26,7 @@ export const chapters: Chapter[] = [
     id: "sakura",
     kicker: "02",
     title: "Xứ hoa",
-    lead: "Hoa anh đào bên kênh. Peace phía sau. Tokyo vừa tối.",
+    lead: "Hoa anh đào bên kênh. Peace phía sau.",
     photos: [photoById["18-sakura-street"], photoById["19-sakura-selfie"]],
     layout: "split",
   },

@@ -1,6 +1,6 @@
 /**
- * One place to fill when the date, venue, or last names are known.
- * The site is designed to feel complete with these placeholders.
+ * One place to fill when the date, venue, maps, or house names are known.
+ * Nothing here invents a biography — placeholders stay placeholders.
  */
 export const site = {
   groom: "Nam",
@@ -8,17 +8,26 @@ export const site = {
   groomFull: "Nguyễn Văn Nam",
   brideFull: "Lưu Hiểu Khánh",
   ampersand: "&",
-  tagline: "Chúng mình sắp cưới",
-  openingLine: "Một câu chuyện bằng ánh đèn, hoa đào và hai chiếc nhẫn.",
-  dateLine: "Ngày cưới sẽ được tiết lộ",
+  tagline: "Trân trọng kính mời",
+  honorific: "Kính mời",
+  dateLabel: "Ngày cưới",
+  dateLine: "Ngày sẽ được công bố",
+  venueLabel: "Địa điểm",
   venueLine: "Địa điểm sẽ được gửi sau",
-  invitationNote: "Thiệp chính thức sẽ tới khi mọi thứ sẵn sàng.",
-  guestbookTitle: "Sổ lưu bút",
-  guestbookLead: "Để lại vài chữ. Chúng mình đọc hết.",
+  mapLabel: "Bản đồ",
+  mapLine: "Đường tới lễ sẽ được gửi cùng thiệp.",
+  mapGroom: "Bản đồ nhà trai — sắp có",
+  mapBride: "Bản đồ nhà gái — sắp có",
+  houseGroom: "Gia đình nhà trai",
+  houseBride: "Gia đình nhà gái",
+  invitationNote: "Thiệp giấy sẽ tới khi ngày và nơi sẵn sàng.",
+  guestbookTitle: "Xác nhận tham dự",
+  guestbookLead: "Để lại tên và vài chữ. Chúng mình đọc hết.",
   rsvpPrompt: "Bạn sẽ đến chứ?",
-  metaTitle: "Nam & Khanh — Chúng mình sắp cưới",
+  foreverLine: "Từ đây, mãi mãi.",
+  metaTitle: "Nam & Khanh — Hỷ",
   metaDescription:
-    "Trang cưới của Nam và Khanh. Đèn lồng nón lá, hoa anh đào, vườn đào, onsen, và hai chiếc nhẫn.",
+    "Trang cưới của Nguyễn Văn Nam và Lưu Hiểu Khánh. Trân trọng kính mời.",
 } as const;
 
 export const rsvpOptions = [

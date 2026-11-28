@@ -42,8 +42,8 @@ export function Gallery() {
   return (
     <section className="gallery" id="anh">
       <header className="gallery-head">
-        <p className="kicker">21 khoảnh khắc</p>
-        <h2 className="lede">Không sắp theo ngày. Sắp theo nhịp tim.</h2>
+        <p className="kicker">Kỷ niệm</p>
+        <h2 className="lede">Hai mươi mốt khoảnh khắc.</h2>
       </header>
       <div className="reel">
         {photos.map((photo, index) => (

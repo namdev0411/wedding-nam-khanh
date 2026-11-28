@@ -89,7 +89,7 @@ export function Guestbook() {
 
   return (
     <section className="book" id="chuc">
-      <p className="kicker">Sổ lưu bút</p>
+      <p className="kicker">RSVP</p>
       <h2 className="lede">{site.guestbookTitle}</h2>
       <p className="muted" style={{ marginTop: 8 }}>
         {site.guestbookLead}

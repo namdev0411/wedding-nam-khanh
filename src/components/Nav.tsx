@@ -3,14 +3,15 @@
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#truyen", label: "Truyện" },
-  { href: "#anh", label: "Ảnh" },
-  { href: "#chuc", label: "Chúc" },
+  { href: "#vao", label: "Hỷ" },
   { href: "#thiep", label: "Thiệp" },
+  { href: "#truyen", label: "Chuyện" },
+  { href: "#anh", label: "Ảnh" },
+  { href: "#chuc", label: "RSVP" },
 ] as const;
 
 export function Nav() {
-  const [active, setActive] = useState("#truyen");
+  const [active, setActive] = useState("#vao");
 
   useEffect(() => {
     const onScroll = () => {
@@ -32,11 +33,7 @@ export function Nav() {
   return (
     <nav className="dock" aria-label="Điều hướng">
       {links.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
-          className={active === link.href ? "is-on" : ""}
-        >
+        <a key={link.href} href={link.href} className={active === link.href ? "is-on" : ""}>
           {link.label}
         </a>
       ))}

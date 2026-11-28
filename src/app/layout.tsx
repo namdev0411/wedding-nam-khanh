@@ -21,11 +21,11 @@ const name = Outfit({
 export const metadata: Metadata = {
   title: site.metaTitle,
   description: site.metaDescription,
-  applicationName: "Happy Wedding",
+  applicationName: "Nam & Khanh",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070504",
+  themeColor: "#201916",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="vi" className={`${sans.variable} ${name.variable}`}>
       <body>
-        <a className="skip" href="#truyen">
+        <a className="skip" href="#vao">
           Tới nội dung
         </a>
         <Atmosphere />

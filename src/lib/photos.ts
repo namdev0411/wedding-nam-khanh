@@ -52,9 +52,9 @@ const stories: Array<Omit<Photo, keyof ManifestRow>> = [
     objectPosition: "center 26%",
   },
   {
-    alt: "Khanh ngoảnh lại trong hành lang bảo tàng, mũ Yankees",
-    caption: "Ngoảnh lại một cái. Hành lang bảo tàng.",
-    place: "Bảo tàng",
+    alt: "Khanh ngoảnh lại trong hành lang triển lãm, mũ Yankees",
+    caption: "Ngoảnh lại một cái. Hành lang triển lãm.",
+    place: "Hành lang",
     objectPosition: "38% 38%",
   },
   {
@@ -131,7 +131,7 @@ const stories: Array<Omit<Photo, keyof ManifestRow>> = [
   },
   {
     alt: "Phố hoa anh đào bên kênh buổi tối, Khanh giơ peace, Nam selfie",
-    caption: "Hoa anh đào bên kênh. Buổi tối Tokyo.",
+    caption: "Hoa anh đào bên kênh. Buổi tối.",
     place: "Phố sakura",
     objectPosition: "42% 58%",
   },
