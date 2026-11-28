@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["pg"],
+  output: "export",
   poweredByHeader: false,
   devIndicators: false,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
